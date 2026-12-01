@@ -11,7 +11,7 @@ Agents may access public HCSL resources without OAuth credentials.
 - Agent registration required: no
 - Supported registration flows: anonymous public-read discovery
 - Credentials issued to agents: none
-- Public read scope: `public.read`
+- OAuth scopes required for public access: none
 
 ## Agent Auth Metadata
 
@@ -42,4 +42,4 @@ Agents may access public HCSL resources without OAuth credentials.
 
 ## Protected API Notice
 
-If HCSL later introduces protected APIs, this file and the OAuth metadata at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` should be updated with working authorization, token, key, claim, and revocation endpoints before agents request credentials.
+If HCSL introduces protected APIs, update this guide and the metadata at `/.well-known/oauth-protected-resource` to identify the authorization server and explain how agents can obtain credentials.

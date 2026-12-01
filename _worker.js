@@ -8,8 +8,8 @@ const CONTENT_SIGNAL = "ai-train=yes, search=yes, ai-input=yes";
 
 const CONTENT_TYPES = {
   "/.well-known/api-catalog": "application/linkset+json; charset=utf-8",
+  "/.well-known/api-docs.md": "text/markdown; charset=utf-8",
   "/.well-known/oauth-protected-resource": "application/json; charset=utf-8",
-  "/.well-known/oauth-authorization-server": "application/json; charset=utf-8",
   "/.well-known/openapi.json": "application/openapi+json; charset=utf-8",
   "/.well-known/status.json": "application/json; charset=utf-8",
   "/.well-known/agent-skills/index.json": "application/json; charset=utf-8",
@@ -22,38 +22,44 @@ const CONTENT_TYPES = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Pages supplies ASSETS. A zone Worker route forwards to the configured origin.
+    const fetchAsset = env.ASSETS ? (asset) => env.ASSETS.fetch(asset) : fetch;
 
-    if (isHome(url.pathname) && acceptsMarkdown(request.headers.get("Accept"))) {
+    if ((request.method === "GET" || request.method === "HEAD") &&
+        isHome(url.pathname) && acceptsMarkdown(request.headers.get("Accept"))) {
       const markdownUrl = new URL("/index.md", url);
-      const markdownRequest = new Request(markdownUrl.toString(), request);
-      const markdownAsset = await env.ASSETS.fetch(markdownRequest);
+      markdownUrl.search = url.search;
+      const markdownRequest = new Request(markdownUrl, {
+        method: "GET", headers: request.headers, redirect: "manual"
+      });
+      if (request.method === "HEAD") {
+        markdownRequest.headers.delete("Range");
+        markdownRequest.headers.delete("If-Range");
+      }
+      const markdownAsset = await fetchAsset(markdownRequest);
 
-      if (markdownAsset.ok) {
-        const markdown = await markdownAsset.text();
-        const headers = new Headers(markdownAsset.headers);
-        headers.set("content-type", CONTENT_TYPES["/index.md"]);
-        headers.set("vary", mergeHeader(headers.get("vary"), "Accept"));
-        headers.set("x-markdown-tokens", estimateTokens(markdown).toString());
-        headers.set("content-signal", CONTENT_SIGNAL);
-        headers.set("link", DISCOVERY_LINK);
-        return new Response(markdown, {
-          status: 200,
-          statusText: "OK",
-          headers
-        });
+      if (markdownAsset.status !== 404 && markdownAsset.status < 500) {
+        const tokens = markdownAsset.status === 200
+          ? estimateTokens(await markdownAsset.clone().text())
+          : null;
+        const response = withDiscoveryHeaders(markdownAsset, url, "/index.md", request.method === "HEAD");
+        if (tokens !== null) {
+          response.headers.set("x-markdown-tokens", String(tokens));
+        }
+        return response;
       }
     }
 
-    const response = await env.ASSETS.fetch(request);
+    const response = await fetchAsset(request);
     return withDiscoveryHeaders(response, url);
   }
 };
 
-function withDiscoveryHeaders(response, url) {
+function withDiscoveryHeaders(response, url, assetPath = url.pathname, headOnly = false) {
   const headers = new Headers(response.headers);
-  const contentType = CONTENT_TYPES[url.pathname];
+  const contentType = CONTENT_TYPES[assetPath];
 
-  if (contentType && response.ok) {
+  if (contentType && (response.ok || response.status === 304)) {
     headers.set("content-type", contentType);
   }
 
@@ -67,7 +73,7 @@ function withDiscoveryHeaders(response, url) {
     headers.set("access-control-allow-origin", "*");
   }
 
-  return new Response(response.body, {
+  return new Response(headOnly ? null : response.body, {
     status: response.status,
     statusText: response.statusText,
     headers
@@ -79,7 +85,19 @@ function isHome(pathname) {
 }
 
 function acceptsMarkdown(acceptHeader) {
-  return typeof acceptHeader === "string" && /\btext\/markdown\b/i.test(acceptHeader);
+  const weights = new Map();
+  for (const range of (acceptHeader || "").toLowerCase().split(",")) {
+    const [type, ...parameters] = range.split(";").map((part) => part.trim());
+    const quality = parameters.find((part) => /^q\s*=/.test(part));
+    const weight = quality === undefined ? 1 : Number(quality.split("=")[1]);
+    if (Number.isFinite(weight) && weight >= 0 && weight <= 1) {
+      weights.set(type, Math.max(weights.get(type) || 0, weight));
+    }
+  }
+  const wildcard = weights.get("text/*") ?? weights.get("*/*") ?? 0;
+  const markdown = weights.get("text/markdown") ?? wildcard;
+  const html = weights.get("text/html") ?? wildcard;
+  return markdown > html || (markdown > 0 && markdown === html && weights.has("text/markdown"));
 }
 
 function mergeHeader(existing, value) {
@@ -89,7 +107,7 @@ function mergeHeader(existing, value) {
 
   const lowerValue = value.toLowerCase();
   const values = existing.split(",").map((item) => item.trim().toLowerCase());
-  return values.includes(lowerValue) ? existing : `${existing}, ${value}`;
+  return values.includes("*") || values.includes(lowerValue) ? existing : `${existing}, ${value}`;
 }
 
 function estimateTokens(markdown) {

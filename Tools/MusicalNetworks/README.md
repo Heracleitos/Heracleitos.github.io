@@ -2,9 +2,9 @@
 
 Chatzimichail C, Hatjimihail AT. AccompaNet: Accompaniment Instruments Frequencies, Networks and Configurations. Version 1.0.0. Hellenic Complex Systems Laboratory; 2026. DOI: https://doi.org/10.5281/zenodo.23063739
 
-Source Notebook: [AccompaNet.nb] (MusicalNetworks/AccompaNet.nb)
+Source Notebook: [AccompaNet.nb](AccompaNet.nb)
 
-Additional resources are available through the Hellenic Complex Systems Laboratory official website at https://www.hcsl.com/Tools/DiagnosticAccuracy/.
+Additional resources are available through the Hellenic Complex Systems Laboratory official website at https://www.hcsl.com/Tools/MusicalNetworks/.
 
 **Intellectual Property Rights**
 

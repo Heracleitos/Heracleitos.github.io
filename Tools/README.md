@@ -2,7 +2,7 @@
 
 **Overview**
 
-Welcome to the official GitHub software repository for the Hellenic Complex System Laboratory (HCSL). This repository serves as a portal to the HCSL's digital presence, offering access to software developed by our team. The software, with additional material, is also accessible through the HCSL official website at https://www.hcsl.com/Tools/.
+Welcome to the official GitHub software repository for the Hellenic Complex Systems Laboratory (HCSL). This repository serves as a portal to the HCSL's digital presence, offering access to software developed by our team. The software, with additional material, is also accessible through the HCSL official website at https://www.hcsl.com/Tools/.
 
 **Programs**
 
@@ -20,9 +20,9 @@ Supplement: [SBDPU-LC.zip](../Supplements/SBDPU-LC.zip)
 
 3. Chatzimichail C, Hatjimihail AT. AccompaNet: Accompaniment Instruments Frequencies, Networks and Configurations. Version 1.0.0. Hellenic Complex Systems Laboratory; 2026. DOI: https://doi.org/10.5281/zenodo.23063739
 
-Source Notebook: [AccompaNet.nb] (MusicalNetworks/AccompaNet.nb)
+Source Notebook: [AccompaNet.nb](MusicalNetworks/AccompaNet.nb)
 
-4. Chatzimichail Ra, Chatzimichail T, Hatjimihail AT. Diagaccu: A Unified Framework for Uncertainty Estimation of Diagnostic Accuracy Measures. Ver. 2.0.1. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.22843673
+4. Chatzimichail RA, Chatzimichail T, Hatjimihail AT. DiagAccU: A Unified Framework for Uncertainty Estimation of Diagnostic Accuracy Measures. Ver. 2.0.1. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.22843673
 
 Source Notebook: [DiagAccU.nb](DiagnosticAccuracy/DiagAccU.nb)
 
@@ -62,7 +62,7 @@ Source Notebook: [IntelligentQuality.nb](IntelligentQuality/IntelligentQuality.n
 
 Source Notebook: [IntelligentQualityControl.nb](IntelligentQualityControl/IntelligentQualityControl.nb)
 
-14. Chatzimichail RA, Hatjimihail AT. Quality: A Software Tool for Statistical Quality Control Design. Ver. 1.0.5. Hellenic Complex Systems Laboratory; 2024. https://doi.org/10.5281/zenodo.20278408
+14. Chatzimichail RA, Hatjimihail AT. Quality: A Software Tool for Statistical Quality Control Design. Ver. 1.0.5. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.20278408
 
 Source Notebook: [Quality.nb](Quality/Quality.nb)
 

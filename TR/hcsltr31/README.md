@@ -1,6 +1,6 @@
 # HCSL Technical Report XXXI
 
-Chatzimichail T, Chatzimichail RA, Hatjimihail AT. BDPU-Threshold: Probability and uncertainty estimation for a reference concentration threshold. Technical Report XXXI. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.24445993
+Chatzimichail T, Chatzimichail RA, Hatjimihail AT. Probability and uncertainty estimation for a reference concentration threshold. Technical Report XXXI. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.24445993
 
 [Full Text (PDF)](hcsltr31.pdf) | [Supplementary Notebooks (ZIP)](../../Supplements/SBDPU-T.zip)
 

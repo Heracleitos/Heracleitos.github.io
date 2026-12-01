@@ -2,11 +2,11 @@
 
 Available through the Hellenic Complex Systems Laboratory (HCSL) official website at https://www.hcsl.com/TR/.
 
-1. Chatzimichail T, Chatzimichail RA, Hatjimihail AT. Latent class probabilities and uncertainty estimation without a gold standard. Technical Report XXXII. Hellenic Complex Systems Laboratory; 18 November 2026. https://doi.org/10.5281/zenodo.24455278 ([Full Text](hcsltr32/hcsltr32.pdf))
-2. Chatzimichail T, Chatzimichail RA, Hatjimihail AT. BDPU-Threshold: Probability and uncertainty estimation for a reference concentration threshold. Technical Report XXXI. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.24445993 ([Full Text](hcsltr31/hcsltr31.pdf))
+1. Chatzimichail T, Chatzimichail RA, Hatjimihail AT. Latent class probabilities and uncertainty estimation without a gold standard. Technical Report XXXII. Hellenic Complex Systems Laboratory; 23 November 2026. https://doi.org/10.5281/zenodo.24455278 ([Full Text](hcsltr32/hcsltr32.pdf))
+2. Chatzimichail T, Chatzimichail RA, Hatjimihail AT. Probability and uncertainty estimation for a reference concentration threshold. Technical Report XXXI. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.24445993 ([Full Text](hcsltr31/hcsltr31.pdf))
 3. Chatzimichail C, Hatjimihail AT. Accompaniment Instruments Frequencies, Networks and Configurations. Technical Report XXX. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.23067849
 4. Chatzimichail RA, Chatzimichail T, Hatjimihail AT. Uncertainty Estimation of Diagnostic Accuracy Measures Under Parametric Distributions. Technical Report XXIX. Hellenic Complex Systems Laboratory; 2025. https://doi.org/10.5281/zenodo.23085657
-5. Chatzimichail T, Hatjimihail AT. A Software Tool for Calculating the Uncertainty of Diagnostic Accuracy Measures. Technical Report XXVIII. Hellenic Complex Systems Laboratory; 2024. https://doi.org/10.5281/zenodo.20177791
+5. Chatzimichail T, Hatjimihail AT. A Software Tool for Calculating the Uncertainty of Diagnostic Accuracy Measures. Technical Report XXVIII. Hellenic Complex Systems Laboratory; 2024. https://doi.org/10.5281/zenodo.20396595
 6. Chatzimichail T, Hatjimihail AT. A Software Tool for Applying Bayes' Theorem in Medical Diagnostics. Technical Report XXVII. Hellenic Complex Systems Laboratory; 2024. https://doi.org/10.5281/zenodo.23253027
 7. Chatzimichail T, Hatjimihail AT. A Software Tool for Estimating Uncertainty of Bayesian Posterior Probability for Disease. Technical Report XXVI. Hellenic Complex Systems Laboratory; 2024. https://doi.org/10.5281/zenodo.21892863
 8. Chatzimichail T, Hatjimihail AT. A Bayesian Inference Based Computational Tool for Parametric and Nonparametric Medical Diagnosis. Technical Report XXV. Hellenic Complex Systems Laboratory; 2023. https://doi.org/10.5281/zenodo.20393633
@@ -21,7 +21,7 @@ Available through the Hellenic Complex Systems Laboratory (HCSL) official websit
 17. Chatzimichail C, Hatjimihail AT. Network of Musical Instruments for Rhythm Accompaniment. Technical Report XV. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20572923
 18. Chatzimichail T, Hatjimihail AT. Relation of Diagnostic Accuracy Measures. Technical Report XIV. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20572510
 19. Chatzimichail T. Calculator for Diagnostic Accuracy Measures. Technical Report XIII. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20571928
-20. Chatzimichail T. Relation of Positive and Negative Predictive Values. Technical Report XII. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20565741
+20. Chatzimichail T. Relation of Positive and Negative Predictive Values of Diagnostic Tests. Technical Report XII. Hellenic Complex Systems Laboratory; 2015. https://doi.org/10.5281/zenodo.20565741
 21. Chatzimichail T, Hatjimihail AT. Analysis of Diagnostic Accuracy Measures for Two Combined Diagnostic Tests. Technical Report XI. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20561047
 22. Chatzimichail T. Enteral Nutritional Design. Technical Report X. Hellenic Complex Systems Laboratory; 2017. https://doi.org/10.5281/zenodo.20564789
 23. Chatzimichail T. Analysis of Diagnostic Accuracy Measures. Technical Report IX. Hellenic Complex Systems Laboratory; 2015. https://doi.org/10.5281/zenodo.20560727

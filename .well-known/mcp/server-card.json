@@ -1,5 +1,4 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "serverInfo": {
     "name": "hcsl-public-web",
     "title": "HCSL Public Web Discovery",

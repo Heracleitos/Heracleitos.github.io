@@ -169,42 +169,35 @@
     }
   ];
 
-  function registerWithDocumentModelContext() {
-    if (!document.modelContext || typeof document.modelContext.registerTool !== "function") {
-      return false;
-    }
-
-    tools.forEach(function (tool) {
+  function registerTools(context) {
+    tools.forEach(async function (tool) {
       try {
-        document.modelContext.registerTool(tool);
+        await context.registerTool(tool);
       } catch (error) {
         if (window.console && typeof window.console.debug === "function") {
           window.console.debug("WebMCP tool registration skipped:", tool.name, error);
         }
       }
     });
-
-    return true;
   }
 
-  function registerWithNavigatorModelContext() {
-    if (!navigator.modelContext || typeof navigator.modelContext.provideContext !== "function") {
-      return false;
-    }
-
+  async function provideNavigatorContext() {
     try {
-      navigator.modelContext.provideContext({
+      await navigator.modelContext.provideContext({
         tools: tools
       });
-      return true;
     } catch (error) {
       if (window.console && typeof window.console.debug === "function") {
         window.console.debug("Navigator WebMCP context registration skipped:", error);
       }
-      return false;
     }
   }
 
-  registerWithDocumentModelContext();
-  registerWithNavigatorModelContext();
+  if (document.modelContext && typeof document.modelContext.registerTool === "function") {
+    registerTools(document.modelContext);
+  } else if (navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    registerTools(navigator.modelContext);
+  } else if (navigator.modelContext && typeof navigator.modelContext.provideContext === "function") {
+    provideNavigatorContext();
+  }
 })();

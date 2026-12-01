@@ -1,6 +1,6 @@
 # HCSL Technical Report XII
 
-Chatzimichail T. Relation of Positive and Negative Predictive Values. Technical Report XII. Hellenic Complex Systems Laboratory; 2018. https://doi.org/10.5281/zenodo.20565741
+Chatzimichail T. Relation of Positive and Negative Predictive Values of Diagnostic Tests. Technical Report XII. Hellenic Complex Systems Laboratory; 2015. https://doi.org/10.5281/zenodo.20565741
  
 Available through the Hellenic Complex Systems Laboratory (HCSL) official website at https://www.hcsl.com/TR/hcsltr12/.
 

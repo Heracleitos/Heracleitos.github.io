@@ -12,7 +12,6 @@ These notes confirm which agent-readiness items are handled by repository files 
 - `.well-known/api-catalog`: RFC 9727 API catalog linkset.
 - `.well-known/openapi.json`: OpenAPI description of public discovery endpoints.
 - `.well-known/oauth-protected-resource`: OAuth protected resource metadata for public resources.
-- `.well-known/oauth-authorization-server`: Public authorization metadata stating that agent registration is not required.
 - `.well-known/mcp/server-card.json`: MCP server card for browser-exposed WebMCP tools.
 - `.well-known/agent-skills/index.json`: Agent Skills discovery index.
 - `.well-known/agent-skills/discover-hcsl/SKILL.md`: HCSL discovery skill.
@@ -31,13 +30,13 @@ GitHub Pages does not honor `_headers` and cannot perform content negotiation by
 1. Deploy this repository with Cloudflare Pages. Cloudflare Pages will use `_headers`, and `_worker.js` will return `text/markdown` for homepage requests that send `Accept: text/markdown`.
 2. If `www.hcsl.com` remains on GitHub Pages behind Cloudflare, configure a Cloudflare Worker route for `https://www.hcsl.com/*` using the same logic as `_worker.js`, or configure Cloudflare Transform Rules for the `Link` header and enable Markdown for Agents in Cloudflare.
 
-For a GitHub Pages origin behind Cloudflare, the direct fix is to deploy `cloudflare-agent-worker.js` as a zone Worker:
+For a GitHub Pages origin behind Cloudflare, deploy the repository’s `_worker.js` as a zone Worker. It forwards requests to the configured origin when the Pages asset binding is unavailable.
 
 1. In Cloudflare, open the `hcsl.com` zone.
 2. Confirm the `www` DNS record is proxied through Cloudflare.
 3. Go to **Workers & Pages**.
 4. Create or open a Worker.
-5. Paste the contents of `cloudflare-agent-worker.js`.
+5. Paste the contents of `_worker.js`.
 6. Save and deploy.
 7. Add Worker routes for both `www.hcsl.com/*` and `hcsl.com/*` in the `hcsl.com` zone.
 8. Re-scan after Cloudflare has deployed the routes.
