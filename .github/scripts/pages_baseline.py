@@ -21,19 +21,26 @@ def api(path):
         return json.load(response)
 
 
-def api_pages(path):
+def api_pages(path, key=None):
     separator = "&" if "?" in path else "?"
     page = 1
     while True:
         items = api(f"{path}{separator}per_page=100&page={page}")
+        if key:
+            items = items[key]
         yield from items
         if len(items) < 100:
             return
         page += 1
 
 
-def production_deployments():
-    for deployment in api_pages("deployments?environment=github-pages"):
+def production_deployments(sha=None):
+    path = "deployments?environment=github-pages"
+    if sha:
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            raise SystemExit("Unexpected Pages commit SHA.")
+        path += f"&sha={sha}"
+    for deployment in api_pages(path):
         app = deployment.get("performed_via_github_app") or {}
         if deployment["ref"] == "main" and app.get("slug") == "github-pages":
             yield deployment
@@ -57,49 +64,73 @@ def previous_successful_sha(deployments):
     return ""
 
 
-def is_current_event(event, deployment, status):
-    if "workflow_run" in event:
-        run = event["workflow_run"]
-        log_prefix = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run['id']}/"
-        return run["head_sha"] == deployment["sha"] and status["log_url"].startswith(log_prefix)
-    return os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+def pages_jobs(run):
+    # A Pages rerun can deploy the same SHA again under a new job and deployment ID.
+    jobs = api_pages(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs", "jobs")
+    prefix = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run['id']}/job/"
+    return {f"{prefix}{job['id']}" for job in jobs}
 
 
-def previous_check(deployment_id):
-    # Only successful individual steps count. A stale event, a failed verification,
-    # or a run's default-branch head SHA does not establish a baseline.
-    purged = False
-    runs = api("actions/workflows/verify-pages.yml/runs?branch=main&per_page=100")
-    for run in runs["workflow_runs"]:
+def successful_steps(since=""):
+    runs = api_pages("actions/workflows/verify-pages.yml/runs?branch=main", "workflow_runs")
+    for run in runs:
+        if since and run["updated_at"] < since:
+            continue
         # A successful run under the former deployment_status trigger also counts.
         if run["event"] not in {"workflow_run", "deployment_status", "workflow_dispatch"}:
             continue
-        if run["head_repository"]["full_name"] != os.environ["GITHUB_REPOSITORY"]:
+        if (run.get("head_repository") or {}).get("full_name") != os.environ["GITHUB_REPOSITORY"]:
             continue
         if run["conclusion"] == "skipped":
             continue
         if str(run["id"]) == os.environ["GITHUB_RUN_ID"] and run["run_attempt"] == 1:
             continue
-        jobs = api(f"actions/runs/{run['id']}/jobs?filter=all&per_page=100")
-        for job in jobs["jobs"]:
+        for job in api_pages(f"actions/runs/{run['id']}/jobs?filter=all", "jobs"):
             for step in job.get("steps", []):
-                if step["conclusion"] != "success":
-                    continue
-                if step["name"] == f"Purge deployment {deployment_id}":
-                    purged = True
-                match = re.fullmatch(r"Verify deployment (\d+) at ([0-9a-f]{40})", step["name"])
-                if match:
-                    return purged, match[1] == str(deployment_id), match[2]
+                if step["conclusion"] == "success":
+                    yield step["name"]
+
+
+def previous_check(deployment_id):
+    # Only a successful verification step establishes the next comparison baseline.
+    purged = False
+    for name in successful_steps():
+        if name == f"Purge deployment {deployment_id}":
+            purged = True
+        match = re.fullmatch(r"Verify deployment (\d+) at ([0-9a-f]{40})", name)
+        if match:
+            return purged, match[1] == str(deployment_id), match[2]
     return purged, False, ""
+
+
+def plan_superseded(sha, job_urls):
+    # The latest deployment's check covers changes since the last successful check.
+    # Identify the older deployment independently so it still receives its own purge.
+    for deployment in production_deployments(sha):
+        statuses = api_pages(f"deployments/{deployment['id']}/statuses")
+        if not any(s["state"] == "success" and s["log_url"] in job_urls for s in statuses):
+            continue
+        deployment_id = int(deployment["id"])
+        if f"Purge deployment {deployment_id}" in successful_steps(since=deployment["created_at"]):
+            print(f"Superseded deployment {deployment_id} already received its purge.")
+        else:
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+                print(f"deployment={deployment_id}", "purge=true", sep="\n", file=output)
+            print(f"Purging superseded deployment {deployment_id}. The latest deployment handles verification.")
+        return
+    raise SystemExit("Could not identify the successful Pages deployment for the triggering run.")
 
 
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     deployments = production_deployments()
     deployment, status = current_deployment(deployments)
-    if not is_current_event(event, deployment, status):
-        print("A different Pages deployment is live. Skipping this event.")
-        return
+    if "workflow_run" in event:
+        run = event["workflow_run"]
+        job_urls = pages_jobs(run)
+        if run["head_sha"] != deployment["sha"] or status["log_url"] not in job_urls:
+            plan_superseded(run["head_sha"], job_urls)
+            return
     sha = deployment["sha"]
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise SystemExit("Unexpected Pages commit SHA.")

@@ -95,17 +95,20 @@ EDGE_SCRIPT = re.compile(
     r'|<script data-cfasync="false" src="/cdn-cgi/scripts/[\da-f]+/'
     r'cloudflare-static/email-decode\.min\.js"></script>'
 )
-CHALLENGE = re.compile(
+CHALLENGE_SCRIPT = (
     r"<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument\|\|"
     r"\(a\.contentWindow&&a\.contentWindow\.document\);[^<]*?window\.__CF\$cv\$params="
-    r"[^<]*?/cdn-cgi/challenge-platform/scripts/jsd/main\.js[^<]*?\}\)\(\);</script>(?=</body>)"
+    r"[^<]*?/cdn-cgi/challenge-platform/scripts/jsd/main\.js[^<]*?\}\)\(\);</script>"
 )
-# The North American edge adds this integrity-checked analytics script on its
-# own line before </body>. Other regions can serve the page without it.
-EDGE_BEACON = re.compile(
-    r'''^<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/v[0-9a-f]+" '''
+BEACON_SCRIPT = (
+    r'''<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/v[0-9a-f]+" '''
     r'''integrity="sha512-[A-Za-z0-9+/]{86}==" data-cf-beacon='\{[^'<>\n]*\}' '''
-    r'''crossorigin="anonymous"></script>\n(?=</body>)''', re.MULTILINE,
+    r'''crossorigin="anonymous"></script>\n'''
+)
+# Different edges append these scripts in either order. Match at most one of
+# each, together with the beacon's added newline, immediately before </body>.
+EDGE_TRAILER = re.compile(
+    rf"(?:{CHALLENGE_SCRIPT}(?:{BEACON_SCRIPT})?|{BEACON_SCRIPT}(?:{CHALLENGE_SCRIPT})?)(?=</body>)"
 )
 EDGE_EMAIL_LINK = re.compile(r'href="/cdn-cgi/l/email-protection#([0-9a-f]+)"')
 EDGE_EMAIL_TEXT = re.compile(
@@ -121,9 +124,8 @@ def equivalent_html(source, served):
     actual = GOOGLE_FONT.sub(r"\1<HCSL-GOOGLE-FONT>", actual)
     actual = EDGE_FONT.sub("<HCSL-GOOGLE-FONT>", actual)
     actual = EDGE_SCRIPT.sub("", actual)
-    actual = CHALLENGE.sub("", actual)
-    if not EDGE_BEACON.search(expected):
-        actual = EDGE_BEACON.sub("", actual, count=1)
+    if not EDGE_TRAILER.search(expected):
+        actual = EDGE_TRAILER.sub("", actual, count=1)
     actual = re.sub(r'(<script\b[^>]*?) type="[0-9a-f]{24}-text/javascript"', r"\1", actual)
 
     # Match each obfuscated value against a known address in this source page.
