@@ -1,0 +1,85 @@
+name: Verify public files after Pages deployment
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    branches: [main]
+    types: [completed]
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'Heracleitos/Heracleitos.github.io' &&
+      ((github.event_name == 'workflow_run' &&
+        github.event.workflow_run.workflow_id == 48491829 &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository) ||
+       (github.event_name == 'deployment_status' &&
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'github-pages' &&
+        github.event.deployment.ref == 'main') ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: hcsl-production-pages-verification
+      queue: max
+    steps:
+      - name: Check out verification workflow
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+
+      - name: Select current production deployment and baseline
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/pages_baseline.py
+
+      - name: Check out the published commit
+        if: steps.plan.outputs.verify == 'true'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ steps.plan.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Purge deployment ${{ steps.plan.outputs.deployment }}
+        if: steps.plan.outputs.purge == 'true'
+        env:
+          CF_ZONE_ID: ${{ vars.HCSL_CLOUDFLARE_ZONE_ID }}
+          CF_TOKEN: ${{ secrets.HCSL_CACHE_PURGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$CF_ZONE_ID" =~ ^[0-9a-f]{32}$ && -n "$CF_TOKEN" ]] || {
+            echo "::error::Set HCSL_CLOUDFLARE_ZONE_ID and HCSL_CACHE_PURGE_TOKEN."
+            exit 1
+          }
+          printf 'Authorization: Bearer %s\n' "$CF_TOKEN" |
+            curl --silent --show-error --fail --max-time 45 --header @- \
+            --header 'Content-Type: application/json' \
+            --data '{"purge_everything":true}' \
+            "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" |
+            jq --exit-status '.success == true' > /dev/null
+
+      - name: Verify deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
+        if: steps.plan.outputs.verify == 'true'
+        env:
+          BASE_SHA: ${{ steps.plan.outputs.base }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$BASE_SHA" ]] && git merge-base --is-ancestor "$BASE_SHA" HEAD 2>/dev/null; then
+            python3 .github/scripts/verify_public_files.py "$BASE_SHA"
+          else
+            echo "Running a full public-file check."
+            python3 .github/scripts/verify_public_files.py
+          fi
