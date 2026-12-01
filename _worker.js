@@ -1,3 +1,4 @@
+// Cloudflare Workers Builds deploys this module from the main branch.
 const DISCOVERY_LINK =
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", ' +
   '</llms.txt>; rel="service-doc"; type="text/plain", ' +
