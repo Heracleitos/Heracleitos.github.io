@@ -1,0 +1,20 @@
+{
+  "name": "hcsl-agent-discovery",
+  "main": "./_worker.js",
+  "compatibility_date": "2026-06-08",
+  "workers_dev": true,
+  "preview_urls": true,
+  "keep_vars": true,
+  "routes": [
+    { "pattern": "hcsl.com/*", "zone_name": "hcsl.com" },
+    { "pattern": "www.hcsl.com/*", "zone_name": "hcsl.com" }
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": { "enabled": false }
+  }
+}
