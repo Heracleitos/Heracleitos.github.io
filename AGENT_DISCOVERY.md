@@ -5,7 +5,8 @@ These notes confirm which agent-readiness items are handled by repository files 
 ## Repository Files Added
 
 - `_headers`: Cloudflare Pages custom headers, including the homepage `Link` response header.
-- `_worker.js`: Cloudflare Pages advanced Worker for `Accept: text/markdown` homepage negotiation and discovery headers.
+- `_worker.js` negotiates the homepage format and adds discovery headers for the production Cloudflare Worker.
+- `wrangler.jsonc` configures the production Worker and its JavaScript entry point.
 - `index.md`: Markdown representation of the homepage for agents.
 - `webmcp.js`: Browser WebMCP tool registration for the homepage.
 - `auth.md`: Agent registration guidance for the public site.
@@ -30,21 +31,14 @@ GitHub Pages does not honor `_headers` and cannot perform content negotiation by
 1. Deploy this repository with Cloudflare Pages. Cloudflare Pages will use `_headers`, and `_worker.js` will return `text/markdown` for homepage requests that send `Accept: text/markdown`.
 2. If `www.hcsl.com` remains on GitHub Pages behind Cloudflare, configure a Cloudflare Worker route for `https://www.hcsl.com/*` using the same logic as `_worker.js`, or configure Cloudflare Transform Rules for the `Link` header and enable Markdown for Agents in Cloudflare.
 
-For a GitHub Pages origin behind Cloudflare, deploy the repository’s `_worker.js` as a zone Worker. It forwards requests to the configured origin when the Pages asset binding is unavailable.
+### Production deployment from GitHub
 
-1. In Cloudflare, open the `hcsl.com` zone.
-2. Confirm the `www` DNS record is proxied through Cloudflare.
-3. Go to **Workers & Pages**.
-4. Create or open a Worker.
-5. Paste the contents of `_worker.js`.
-6. Save and deploy.
-7. Add Worker routes for both `www.hcsl.com/*` and `hcsl.com/*` in the `hcsl.com` zone.
-8. Re-scan after Cloudflare has deployed the routes.
+The production Worker, `hcsl-agent-discovery`, serves `www.hcsl.com/*` and `hcsl.com/*` in front of GitHub Pages. It forwards asset requests to the origin and adds discovery headers to homepage responses.
 
-This Worker addresses the two live edge failures by:
-
-- adding the homepage `Link` response header; and
-- returning `Content-Type: text/markdown; charset=utf-8` with `x-markdown-tokens` when agents request `/` or `/index.html` with `Accept: text/markdown`.
+1. In **Workers & Pages**, select the existing **hcsl-agent-discovery** Worker. Under **Settings > Builds**, connect `Heracleitos/Heracleitos.github.io` and select `main` as the production branch.
+2. Use the repository root as the build directory, leave the build command empty, and use `npx wrangler deploy` as the deploy command. Wrangler reads `wrangler.jsonc` and deploys `_worker.js`.
+3. Under **Build watch paths**, set the include list to `_worker.js` and `wrangler.jsonc`. Push changes to either file on `main` to trigger a production deployment.
+4. To verify a release, check the build for the GitHub commit in Cloudflare, confirm its version is active in **Deployments**, and run the homepage checks below.
 
 If the site is on a Pro or Business plan, Cloudflare's native Markdown for Agents can be enabled instead:
 
