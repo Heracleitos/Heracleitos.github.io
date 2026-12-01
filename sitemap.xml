@@ -2,12 +2,12 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 https://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.hcsl.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/About/index.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Glossary/index.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Notes/Risk.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -72,17 +72,17 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Cat.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Clinical.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Diagnostic.html</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Fellows.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -112,12 +112,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Risk.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Selected.html</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/BayesianDiagnosticInsights/index.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -158,12 +158,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/Cat.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/CatP.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/MusicalNetworks/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -208,12 +208,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/QualityControl/index.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/Relation/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/Cat.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -268,7 +268,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr09/index.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -283,7 +283,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr12/index.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr15/index.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -343,7 +343,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr24/index.html</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr26/index.html</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -363,7 +363,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr28/index.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -378,12 +378,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr31/index.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/hcsltr32/index.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -753,7 +753,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/auth.md</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -778,12 +778,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/.well-known/oauth-protected-resource</loc>
-    <lastmod>2026-06-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/.well-known/mcp/server-card.json</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
