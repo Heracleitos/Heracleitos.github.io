@@ -21,17 +21,40 @@ def api(path):
         return json.load(response)
 
 
-def current_deployment():
-    # A newer deployment may still be building. Its predecessor can remain live.
-    deployments = api("deployments?environment=github-pages&per_page=100")
-    for deployment in deployments:
+def api_pages(path):
+    separator = "&" if "?" in path else "?"
+    page = 1
+    while True:
+        items = api(f"{path}{separator}per_page=100&page={page}")
+        yield from items
+        if len(items) < 100:
+            return
+        page += 1
+
+
+def production_deployments():
+    for deployment in api_pages("deployments?environment=github-pages"):
         app = deployment.get("performed_via_github_app") or {}
-        if deployment["ref"] != "main" or app.get("slug") != "github-pages":
-            continue
+        if deployment["ref"] == "main" and app.get("slug") == "github-pages":
+            yield deployment
+
+
+def current_deployment(deployments):
+    # A newer deployment may still be building. Its predecessor can remain live.
+    for deployment in deployments:
         statuses = api(f"deployments/{deployment['id']}/statuses?per_page=1")
         if statuses and statuses[0]["state"] == "success":
             return deployment, statuses[0]
     raise SystemExit("No active, successful production Pages deployment found.")
+
+
+def previous_successful_sha(deployments):
+    # Superseded Pages deployments can have an inactive status after their success.
+    for deployment in deployments:
+        statuses = api_pages(f"deployments/{deployment['id']}/statuses")
+        if any(status["state"] == "success" for status in statuses):
+            return deployment["sha"]
+    return ""
 
 
 def is_current_event(event, deployment, status):
@@ -39,8 +62,6 @@ def is_current_event(event, deployment, status):
         run = event["workflow_run"]
         log_prefix = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run['id']}/"
         return run["head_sha"] == deployment["sha"] and status["log_url"].startswith(log_prefix)
-    if "deployment" in event:
-        return event["deployment"]["id"] == deployment["id"]
     return os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
 
 
@@ -50,6 +71,7 @@ def previous_check(deployment_id):
     purged = False
     runs = api("actions/workflows/verify-pages.yml/runs?branch=main&per_page=100")
     for run in runs["workflow_runs"]:
+        # A successful run under the former deployment_status trigger also counts.
         if run["event"] not in {"workflow_run", "deployment_status", "workflow_dispatch"}:
             continue
         if run["head_repository"]["full_name"] != os.environ["GITHUB_REPOSITORY"]:
@@ -73,7 +95,8 @@ def previous_check(deployment_id):
 
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-    deployment, status = current_deployment()
+    deployments = production_deployments()
+    deployment, status = current_deployment(deployments)
     if not is_current_event(event, deployment, status):
         print("A different Pages deployment is live. Skipping this event.")
         return
@@ -85,9 +108,15 @@ def main():
     if verified:
         print(f"Deployment {deployment_id} at {sha} already passed verification.")
         return
+    full_scan = not base
+    if full_scan:
+        base = previous_successful_sha(deployments)
+        if base and not re.fullmatch(r"[0-9a-f]{40}", base):
+            raise SystemExit("Unexpected previous Pages commit SHA.")
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         print(f"deployment={deployment_id}", f"sha={sha}", f"base={base}", sep="\n", file=output)
-        print("verify=true", f"purge={str(not purged).lower()}", sep="\n", file=output)
+        print(f"full={str(full_scan).lower()}", "verify=true", f"purge={str(not purged).lower()}",
+              sep="\n", file=output)
     print(f"Checking production deployment {deployment_id} at {sha}.")
 
 

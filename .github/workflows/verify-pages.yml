@@ -5,7 +5,6 @@ on:
     workflows: ["pages build and deployment", "pages-build-deployment"]
     branches: [main]
     types: [completed]
-  deployment_status:
   workflow_dispatch:
 
 permissions:
@@ -22,10 +21,6 @@ jobs:
         github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == github.repository) ||
-       (github.event_name == 'deployment_status' &&
-        github.event.deployment_status.state == 'success' &&
-        github.event.deployment.environment == 'github-pages' &&
-        github.event.deployment.ref == 'main') ||
        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -37,20 +32,25 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.workflow_sha }}
+          path: controls
+          sparse-checkout: /.github/scripts/
+          sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Select current production deployment and baseline
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/pages_baseline.py
+        run: python3 controls/.github/scripts/pages_baseline.py
 
       - name: Check out the published commit
         if: steps.plan.outputs.verify == 'true'
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ steps.plan.outputs.sha }}
+          path: published
           fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Purge deployment ${{ steps.plan.outputs.deployment }}
@@ -73,13 +73,23 @@ jobs:
 
       - name: Verify deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
         if: steps.plan.outputs.verify == 'true'
+        working-directory: published
         env:
           BASE_SHA: ${{ steps.plan.outputs.base }}
+          FULL_SCAN: ${{ steps.plan.outputs.full }}
         run: |
           set -euo pipefail
-          if [[ -n "$BASE_SHA" ]] && git merge-base --is-ancestor "$BASE_SHA" HEAD 2>/dev/null; then
-            python3 .github/scripts/verify_public_files.py "$BASE_SHA"
+          verifier="$GITHUB_WORKSPACE/controls/.github/scripts/verify_public_files.py"
+          if [[ -z "$BASE_SHA" ]]; then
+            echo "::notice::No previous deployment tree was identified. Checking all current public files. Historical deletions cannot be established."
+            python3 "$verifier"
+          elif ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null && ! git fetch --no-tags --no-recurse-submodules --depth=1 --filter=blob:none origin "$BASE_SHA"; then
+            echo "::notice::Previous tree $BASE_SHA is unavailable. Checking all current public files. Historical deletions cannot be established."
+            python3 "$verifier"
+          elif [[ "$FULL_SCAN" == "true" ]] || ! git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            echo "Checking all current public files and URLs deleted since $BASE_SHA."
+            python3 "$verifier" --full "$BASE_SHA"
           else
-            echo "Running a full public-file check."
-            python3 .github/scripts/verify_public_files.py
+            echo "Checking public files changed since $BASE_SHA."
+            python3 "$verifier" "$BASE_SHA"
           fi

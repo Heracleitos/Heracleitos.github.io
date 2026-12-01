@@ -43,7 +43,7 @@ def public(path):
     return all(part not in (b".git", b".github") for part in path.split(b"/"))
 
 
-def targets(base):
+def targets(base, full=False):
     entries = {}
     for record in git("ls-tree", "-r", "-l", "-z", "--full-tree", "HEAD").split(b"\0"):
         if not record:
@@ -58,13 +58,16 @@ def targets(base):
         if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", base):
             raise ValueError("BASE_SHA must be a full Git commit ID")
         git("cat-file", "-e", base + "^{commit}")
-        changed = git("diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--")
-        paths = sorted(path for path in changed.split(b"\0") if path and public(path))
+        diff_args = ["--diff-filter=D"] if full else []
+        changed = git("diff", "--name-only", "--no-renames", "-z", *diff_args, base, "HEAD", "--")
+        paths = {path for path in changed.split(b"\0") if path and public(path)}
+        if full:
+            paths.update(entries)
     else:
-        paths = sorted(entries)
+        paths = entries
 
     result = []
-    for path in paths:
+    for path in sorted(paths):
         blob = entries.get(path)
         urls = [b"/" + path]
         if path.split(b"/")[-1] == b"index.html":
@@ -97,6 +100,13 @@ CHALLENGE = re.compile(
     r"\(a\.contentWindow&&a\.contentWindow\.document\);[^<]*?window\.__CF\$cv\$params="
     r"[^<]*?/cdn-cgi/challenge-platform/scripts/jsd/main\.js[^<]*?\}\)\(\);</script>(?=</body>)"
 )
+# The North American edge adds this integrity-checked analytics script on its
+# own line before </body>. Other regions can serve the page without it.
+EDGE_BEACON = re.compile(
+    r'''^<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/v[0-9a-f]+" '''
+    r'''integrity="sha512-[A-Za-z0-9+/]{86}==" data-cf-beacon='\{[^'<>\n]*\}' '''
+    r'''crossorigin="anonymous"></script>\n(?=</body>)''', re.MULTILINE,
+)
 EDGE_EMAIL_LINK = re.compile(r'href="/cdn-cgi/l/email-protection#([0-9a-f]+)"')
 EDGE_EMAIL_TEXT = re.compile(
     r'<span class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email(?:&#160;|&nbsp;|\xa0)protected\]</span>'
@@ -112,6 +122,8 @@ def equivalent_html(source, served):
     actual = EDGE_FONT.sub("<HCSL-GOOGLE-FONT>", actual)
     actual = EDGE_SCRIPT.sub("", actual)
     actual = CHALLENGE.sub("", actual)
+    if not EDGE_BEACON.search(expected):
+        actual = EDGE_BEACON.sub("", actual, count=1)
     actual = re.sub(r'(<script\b[^>]*?) type="[0-9a-f]{24}-text/javascript"', r"\1", actual)
 
     # Match each obfuscated value against a known address in this source page.
@@ -191,8 +203,10 @@ def verify(target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", metavar="BASE_SHA", nargs="?")
+    parser.add_argument("--full", action="store_true",
+                        help="check all current files plus URLs removed since BASE_SHA")
     args = parser.parse_args()
-    checks = targets(args.base)
+    checks = targets(args.base, args.full)
     failures = {}
     pending = checks
     with ThreadPoolExecutor(max_workers=4) as pool:
