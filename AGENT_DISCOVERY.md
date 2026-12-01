@@ -40,6 +40,8 @@ The production Worker, `hcsl-agent-discovery`, serves `www.hcsl.com/*` and `hcsl
 3. Under **Build watch paths**, set the include list to `_worker.js` and `wrangler.jsonc`. Push changes to either file on `main` to trigger a production deployment.
 4. To verify a release, check the build for the GitHub commit in Cloudflare, confirm its version is active in **Deployments**, and run the homepage checks below.
 
+After each successful GitHub Pages deployment from `main`, the **Verify public files after Pages deployment** workflow purges the entire `hcsl.com` Cloudflare cache. The first verification checks all published files. Later runs check the live URLs for files added, modified, renamed, or deleted since the last successful verification. If a newer deployment is already live, its check covers the combined changes. Open the workflow run in **Actions** to see the result and any failing URLs.
+
 If the site is on a Pro or Business plan, Cloudflare's native Markdown for Agents can be enabled instead:
 
 1. In Cloudflare, open the `hcsl.com` zone.
