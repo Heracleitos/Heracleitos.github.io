@@ -35240,8 +35240,8 @@ Cell[TextData[{
  StyleBox[ButtonBox["D",
   BaseStyle->"Hyperlink",
   ButtonData->{
-    URL["https://www.hcsl.com/Tools/DiagnosticAccuracy Measures/"], None},
-  ButtonNote->"https://www.hcsl.com/Tools/DiagnosticAccuracy Measures/"],
+    URL["https://www.hcsl.com/Tools/DiagnosticAccuracy/"]         , None},
+  ButtonNote->"https://www.hcsl.com/Tools/DiagnosticAccuracy/"]         ,
   FontSize->10,
   FontColor->RGBColor[0., 0., 0.]],
  StyleBox["iagAccU\n",
