@@ -107,6 +107,27 @@ jobs:
           "$python" -m pip --disable-pip-version-check install --require-hashes -r "$controls/link-requirements.txt"
           "$python" "$controls/verify_internal_links.py"
 
-      - name: Verify files and links for deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
-        if: steps.files.outcome == 'success' && steps.links.outcome == 'success'
-        run: echo 'Public file and internal link checks passed.'
+      - name: Check deleted URLs return 404
+        id: removed
+        if: ${{ !cancelled() && (steps.files.outcome == 'success' || steps.files.outcome == 'failure') }}
+        working-directory: controls/.github/scripts
+        run: |
+          python3 - <<'PY'
+          import sys
+          from verify_public_files import ORIGIN, Target, verify
+
+          failed = False
+          for path in ("/.well-known/oauth-authorization-server", "/Images/DiagAccuS.svg"):
+              url = ORIGIN + path
+              error = verify(Target(url, blob=None, html=False))
+              if error:
+                  print(f"::error::{url} — {error}")
+                  failed = True
+              else:
+                  print(f"{url} returned HTTP 404")
+          sys.exit(failed)
+          PY
+
+      - name: Verify files, links and deleted URLs for deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
+        if: steps.files.outcome == 'success' && steps.links.outcome == 'success' && steps.removed.outcome == 'success'
+        run: echo 'Public file, internal link, and deleted URL checks passed.'

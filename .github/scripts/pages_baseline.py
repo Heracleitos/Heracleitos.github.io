@@ -94,8 +94,8 @@ def successful_steps(run):
 
 
 def previous_check(deployment_id, created_at):
-    # Older file-only checks remain valid diff bases. Only the combined marker
-    # proves that this deployment has also completed its full internal link check.
+    # Earlier markers remain valid file diff bases and purge receipts. Only the
+    # latest one also confirms the two permanent 404 checks for this deployment.
     purged = False
     base = ""
     for run in verification_runs():
@@ -104,12 +104,12 @@ def previous_check(deployment_id, created_at):
         for name in successful_steps(run):
             if name == f"Purge deployment {deployment_id}":
                 purged = True
-            match = re.fullmatch(r"Verify (files and links for )?deployment (\d+) at ([0-9a-f]{40})", name)
+            match = re.fullmatch(r"Verify (?:(files and links|files, links and deleted URLs) for )?"
+                                 r"deployment (\d+) at ([0-9a-f]{40})", name)
             if match:
                 if match[2] == str(deployment_id):
-                    # Either marker was gated on a successful or already recorded purge.
                     purged = True
-                    if match[1]:
+                    if match[1] == "files, links and deleted URLs":
                         return True, True, match[3]
                 if not base:
                     base = match[3]
