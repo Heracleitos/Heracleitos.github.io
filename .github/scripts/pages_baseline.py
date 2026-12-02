@@ -71,11 +71,9 @@ def pages_jobs(run):
     return {f"{prefix}{job['id']}" for job in jobs}
 
 
-def successful_steps(since=""):
+def verification_runs():
     runs = api_pages("actions/workflows/verify-pages.yml/runs?branch=main", "workflow_runs")
     for run in runs:
-        if since and run["updated_at"] < since:
-            continue
         # A successful run under the former deployment_status trigger also counts.
         if run["event"] not in {"workflow_run", "deployment_status", "workflow_dispatch"}:
             continue
@@ -85,22 +83,37 @@ def successful_steps(since=""):
             continue
         if str(run["id"]) == os.environ["GITHUB_RUN_ID"] and run["run_attempt"] == 1:
             continue
-        for job in api_pages(f"actions/runs/{run['id']}/jobs?filter=all", "jobs"):
-            for step in job.get("steps", []):
-                if step["conclusion"] == "success":
-                    yield step["name"]
+        yield run
 
 
-def previous_check(deployment_id):
-    # Only a successful verification step establishes the next comparison baseline.
+def successful_steps(run):
+    for job in api_pages(f"actions/runs/{run['id']}/jobs?filter=all", "jobs"):
+        for step in job.get("steps", []):
+            if step["conclusion"] == "success":
+                yield step["name"]
+
+
+def previous_check(deployment_id, created_at):
+    # Older file-only checks remain valid diff bases. Only the combined marker
+    # proves that this deployment has also completed its full internal link check.
     purged = False
-    for name in successful_steps():
-        if name == f"Purge deployment {deployment_id}":
-            purged = True
-        match = re.fullmatch(r"Verify deployment (\d+) at ([0-9a-f]{40})", name)
-        if match:
-            return purged, match[1] == str(deployment_id), match[2]
-    return purged, False, ""
+    base = ""
+    for run in verification_runs():
+        if base and run["updated_at"] < created_at:
+            continue
+        for name in successful_steps(run):
+            if name == f"Purge deployment {deployment_id}":
+                purged = True
+            match = re.fullmatch(r"Verify (files and links for )?deployment (\d+) at ([0-9a-f]{40})", name)
+            if match:
+                if match[2] == str(deployment_id):
+                    # Either marker was gated on a successful or already recorded purge.
+                    purged = True
+                    if match[1]:
+                        return True, True, match[3]
+                if not base:
+                    base = match[3]
+    return purged, False, base
 
 
 def plan_superseded(sha, job_urls):
@@ -111,7 +124,10 @@ def plan_superseded(sha, job_urls):
         if not any(s["state"] == "success" and s["log_url"] in job_urls for s in statuses):
             continue
         deployment_id = int(deployment["id"])
-        if f"Purge deployment {deployment_id}" in successful_steps(since=deployment["created_at"]):
+        purged = any(run["updated_at"] >= deployment["created_at"]
+                     and f"Purge deployment {deployment_id}" in successful_steps(run)
+                     for run in verification_runs())
+        if purged:
             print(f"Superseded deployment {deployment_id} already received its purge.")
         else:
             with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
@@ -135,7 +151,7 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise SystemExit("Unexpected Pages commit SHA.")
     deployment_id = int(deployment["id"])
-    purged, verified, base = previous_check(deployment_id)
+    purged, verified, base = previous_check(deployment_id, deployment["created_at"])
     if verified:
         print(f"Deployment {deployment_id} at {sha} already passed verification.")
         return

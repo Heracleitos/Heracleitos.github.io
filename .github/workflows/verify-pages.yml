@@ -71,7 +71,8 @@ jobs:
             "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" |
             jq --exit-status '.success == true' > /dev/null
 
-      - name: Verify deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
+      - name: Compare changed public files
+        id: files
         if: steps.plan.outputs.verify == 'true'
         working-directory: published
         env:
@@ -93,3 +94,19 @@ jobs:
             echo "Checking public files changed since $BASE_SHA."
             python3 "$verifier" "$BASE_SHA"
           fi
+
+      - name: Check internal links
+        id: links
+        if: ${{ !cancelled() && (steps.files.outcome == 'success' || steps.files.outcome == 'failure') }}
+        working-directory: published
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/hcsl-link-env"
+          python="$RUNNER_TEMP/hcsl-link-env/bin/python"
+          controls="$GITHUB_WORKSPACE/controls/.github/scripts"
+          "$python" -m pip --disable-pip-version-check install --require-hashes -r "$controls/link-requirements.txt"
+          "$python" "$controls/verify_internal_links.py"
+
+      - name: Verify files and links for deployment ${{ steps.plan.outputs.deployment }} at ${{ steps.plan.outputs.sha }}
+        if: steps.files.outcome == 'success' && steps.links.outcome == 'success'
+        run: echo 'Public file and internal link checks passed.'

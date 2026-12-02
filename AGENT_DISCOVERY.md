@@ -42,6 +42,8 @@ The production Worker, `hcsl-agent-discovery`, serves `www.hcsl.com/*` and `hcsl
 
 After each successful GitHub Pages deployment from `main`, the **Verify public files after Pages deployment** workflow purges the entire `hcsl.com` Cloudflare cache. The first verification checks all published files. Later runs check the live URLs for files added, modified, renamed, or deleted since the last successful verification. If a newer deployment is already live, its check covers the combined changes. Open the workflow run in **Actions** to see the result and any failing URLs.
 
+The same workflow then checks internal links across the whole live site, including image links, section anchors, and links inside PDFs, Mathematica notebooks, and ZIP downloads. This check uses ordinary GET requests after the deployment’s single cache purge. A failure reports the source page or download, the destination, and the reason.
+
 If the site is on a Pro or Business plan, Cloudflare's native Markdown for Agents can be enabled instead:
 
 1. In Cloudflare, open the `hcsl.com` zone.
