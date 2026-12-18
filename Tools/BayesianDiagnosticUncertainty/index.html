@@ -59,14 +59,19 @@
         <h2>HCSL Software Repository</h2>
         <h1><span style="font-style: italic">Bayesian Diagnostic Uncertainty</span></h1>
         <h3 id="BDU">
-            Chatzimichail T, Hatjimihail AT. <span style="font-style: italic">Bayesian Diagnostic Uncertainty: A Software Tool for Estimating Uncertainty of Bayesian Posterior Probability for Disease.</span> Ver. 2.1.1. Hellenic Complex Systems Laboratory; 2026.
+            Chatzimichail T, Hatjimihail AT. <span style="font-style: italic">Bayesian Diagnostic Uncertainty: A Software Tool for Estimating Uncertainty of Bayesian Posterior Probability for Disease.</span> Ver. 3.0.0. Hellenic Complex Systems Laboratory; 2026.
         </h3>
 		<p class="c1">
-			DOI: <a href="https://doi.org/10.5281/zenodo.21891843" target="_blank">10.5281/zenodo.21891843</a>
+			DOI: <a href="https://doi.org/10.5281/zenodo.25372690" target="_blank">10.5281/zenodo.25372690</a>
 		</p>
         <h4 id="BDUD">Software Synopsis</h4>
         <p class="c1">
-            This software tool  is an open access, specialized program that utilizes <a href="../../Glossary/index.html#Uncertainty_Propagation" title="glossary: uncertainty propagation">uncertainty propagation</a> techniques to estimate the measurement, sampling, and combined <a href="../../Glossary/index.html#Uncertainty" title="glossary: uncertainty">uncertainty</a> in the <a href="../../Glossary/index.html#Bayesian" title="glossary: Bayesian">Bayesian</a> <a href="../../Glossary/index.html#Posterior_Probability" title="glossary: posterior probability">posterior probability</a> for disease. It features two primary modules and fifteen submodules, designed to facilitate the estimation and graphical representation of the standard uncertainty of the posterior probability estimates for various diseased and non-diseased population samples, incorporating parameters such as the mean and standard deviation of the test measurand, the size of the samples as well as the components of standard measurement uncertainty inherent in screening and diagnostic tests.
+            <span style="font-style: italic">Bayesian Diagnostic Uncertainty</span> is a standalone Mathematica notebook for estimating the <a href="../../Glossary/index.html#Bayesian" title="glossary: Bayesian">Bayesian</a> <a href="../../Glossary/index.html#Posterior_Probability" title="glossary: posterior probability">posterior probability</a> of disease from a continuous diagnostic test result and quantifying its measurement, sampling and combined <a href="../../Glossary/index.html#Uncertainty" title="glossary: uncertainty">uncertainties</a>.
+			The software supports all nine combinations of normal, lognormal and gamma distributions for diseased and nondiseased populations. Users specify the distribution parameters, population sample sizes and a linear or quadrature model for measurement uncertainty.
+			Adaptive numerical integration propagates uncertainty through the nonlinear Bayesian model, accounting for the covariance between the sample mean and standard deviation. The law of total variance separates measurement and sampling contributions to the combined uncertainty. The software calculates standard and relative standard uncertainties and approximate confidence intervals bounded by zero and one.
+			Twelve interactive plots and three comparative tables enable users to investigate the effects of the measurand value, measurement uncertainty coefficients, population sample sizes and distributional assumptions on the posterior probability of disease and its uncertainty.
+			An illustrative application examines the probability of diabetes based on fasting plasma glucose measurements from the National Health and Nutrition Examination Survey (NHANES).
+			The software is intended for research and education in laboratory medicine, diagnostic testing, clinical metrology and Bayesian uncertainty quantification.
         </p>
 		<p class="c2">
             Snapshot
@@ -77,7 +82,10 @@
         </p>
 		<p class="c1">
             <a href="BayesianDiagnosticUncertainty.nb"
-               target="_blank">Source Notebook</a> (Revised on 2026-08-11)
+               target="_blank">Source Notebook</a> (Revised on 2026-12-18)
+        </p>
+		<p class="c1">
+            <a href="../Helpers/BayesianDiagnosticUncertaintyCalculations.nb" target="_blank">Calculations Notebook</a> (Revised on 2026-12-18)
         </p>
         <p class="c1">
             <a href="../../Documents/BayesianDiagnosticUncertaintyInterface.pdf"
