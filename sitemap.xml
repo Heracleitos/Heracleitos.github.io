@@ -714,6 +714,21 @@
     <priority>0.64</priority>
   </url>
   <url>
+    <loc>https://www.hcsl.com/Tools/Helpers/BDPU-LatentClassHelper.nb</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.hcsl.com/Tools/Helpers/BDPU-ThresholdHelper.nb</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.hcsl.com/Tools/Helpers/BayesianDiagnosticUncertaintyCalculations.nb</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.64</priority>
+  </url>  
+  <url>
     <loc>https://www.hcsl.com/Tools/IntelligentQuality/IntelligentQuality.nb</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.64</priority>
@@ -908,19 +923,4 @@
     <lastmod>2026-11-23</lastmod>
     <priority>0.64</priority>
   </url>
-  <url>
-    <loc>https://www.hcsl.com/Tools/Helpers/BDPU-LatentClassHelper.nb</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
-  </url>
-  <url>
-    <loc>https://www.hcsl.com/Tools/Helpers/BDPU-ThresholdHelper.nb</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
-  </url>
-  <url>
-    <loc>https://www.hcsl.com/Tools/Helpers/BayesianDiagnosticUncertaintyCalculations.nb</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.64</priority>
-  </url>  
 </urlset>
