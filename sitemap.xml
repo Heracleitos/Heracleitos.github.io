@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 https://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.hcsl.com/</loc>
+    <loc>https://www.hcsl.com</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>1.00</priority>
   </url>
@@ -625,7 +625,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/BayesianDiagnosticUncertainty/BayesianDiagnosticUncertainty.nb</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
