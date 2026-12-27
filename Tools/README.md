@@ -10,13 +10,9 @@ Welcome to the official GitHub software repository for the Hellenic Complex Syst
 
 Source Notebook: [BDPU-Threshold.nb](BayesianDiagnosticUncertaintyThreshold/BDPU-Threshold.nb)
 
-Supplement: [SBDPU-T.zip](../Supplements/SBDPU-T.zip)
-
 2. Chatzimichail T, Chatzimichail RA, Hatjimihail AT. BDPU-LatentClass: Latent-Class Probabilities and Uncertainty from Paired Quantitative Assays. Ver. 1.0.0. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.24455076
 
 Source Notebook: [BDPU-LatentClass.nb](BayesianDiagnosticUncertaintyLatentClass/BDPU-LatentClass.nb)
-
-Supplement: [SBDPU-LC.zip](../Supplements/SBDPU-LC.zip)
 
 3. Chatzimichail C, Hatjimihail AT. AccompaNet: Accompaniment Instruments Frequencies, Networks and Configurations. Version 1.0.0. Hellenic Complex Systems Laboratory; 2026. DOI: https://doi.org/10.5281/zenodo.23063739
 
@@ -46,7 +42,7 @@ Source Notebook: [QualityControl.nb](QualityControl/QualityControl.nb)
 
 Source Notebook: [BayesianDiagnosis.nb](BayesianDiagnosis/BayesianDiagnosis.nb)
 
-10. Chatzimichail T, Hatjimihail AT. Bayesian Diagnostic Uncertainty: An Analytical Software for Assessing Uncertainty in Bayesian Parametric Diagnosis in Medicine. Ver. 2.1.1. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.21891843
+10. Chatzimichail T, Hatjimihail AT. Bayesian Diagnostic Uncertainty: A Software Tool for Estimating Uncertainty of Bayesian Posterior Probability for Disease. Ver. 3.0.0. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.25372690
 
 Source Notebook: [BayesianDiagnosticUncertainty.nb](BayesianDiagnosticUncertainty/BayesianDiagnosticUncertainty.nb)
 
@@ -65,6 +61,10 @@ Source Notebook: [IntelligentQualityControl.nb](IntelligentQualityControl/Intell
 14. Chatzimichail RA, Hatjimihail AT. Quality: A Software Tool for Statistical Quality Control Design. Ver. 1.0.5. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.20278408
 
 Source Notebook: [Quality.nb](Quality/Quality.nb)
+
+15. Chatzimichail RA, Hatjimihail AT. QCRM: Statistical quality control sampling intervals. Ver. 1.0.0. Hellenic Complex Systems Laboratory; 2026. https://doi.org/10.5281/zenodo.25637846
+
+Source Notebook: [QCRM.nb](QualityControlSamplingIntervals/QCRM.nb)
 
 **Demonstrations**
 

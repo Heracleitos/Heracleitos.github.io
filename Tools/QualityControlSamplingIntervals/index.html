@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRKTXRE2HD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRKTXRE2HD');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "@id": "https://www.hcsl.com/#org",
+  "name": "Hellenic Complex Systems Laboratory",
+  "alternateName": "HCSL",
+  "url": "https://www.hcsl.com/",
+  "description": "Virtual research laboratory founded in 1993, focusing on uncertainty evaluation and reduction in complex systems, with emphasis on laboratory medicine, quality control, measurement uncertainty, diagnostic accuracy, Bayesian diagnosis, and related computational methods.",
+  "foundingDate": "1993",
+  "logo": "https://www.hcsl.com/Images/HCSLlogo.svg",
+  "sameAs": [
+    "https://www.wikidata.org/wiki/Q117031658",
+    "https://ror.org/00zp1hf53",
+    "https://isni.org/isni/000000051264197X",
+    "https://github.com/Heracleitos"
+  ],
+  "identifier": [
+    { "@type": "PropertyValue", "propertyID": "ROR", "value": "00zp1hf53" },
+    { "@type": "PropertyValue", "propertyID": "ISNI", "value": "000000051264197X" }
+  ]
+}
+</script>
+    <link rel="canonical" href="https://www.hcsl.com/Tools/QualityControlSamplingIntervals/index.html">
+    <title>Software Repository: QCRM</title>
+    <link href="../../favicon.ico" rel="shortcut icon" title="HCSL logotype" type="image/x-icon">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+    <meta name="keywords" content="Statistical quality control, sampling intervals, variable decision limits, joint optimization, residual analytical loss, cost minimization, inspection history, analytical system reliability, laboratory risk management">
+    <meta name="description" content="Hellenic Complex Systems Laboratory Software Repository: QCRM">
+    <meta name="author" content="ath@hcsl.com">
+    <link href="../../css/hcsl.css" rel="stylesheet" type="text/css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap" rel="stylesheet">
+</head>
+<body>
+        <div class="sidebar">
+        <p><img src="../../Images/HCSLlogo.svg" alt="HCSL Logo" class="center" style="width:90px;height:96px"></p>
+        <p style="text-align:center"><span class="c6">Hellenic<br>Complex&nbsp;Systems<br>Laboratory</span></p>
+        <a href="../../index.html" class="hidden">Home</a>
+        <a href="../../Notes/index.html" class="hidden">Research</a>
+        <a href="../../Publications/index.html" class="hidden">Publications</a>
+        <a href="../../Tools/index.html" class="hidden"><span style="font-weight:bold;">Software</span></a>
+        <a href="../../About/index.html" class="hidden">About</a>
+        <a href="../../Contact/index.html" class="hidden">Contact</a>
+    </div>
+    <div class="content">
+        <h2>HCSL Software Repository</h2>
+        <h1><span style="font-style: italic">QCRM</span></h1>
+        <h3 id="QCRM">
+            Chatzimichail RA, Hatjimihail AT. <span style="font-style: italic">QCRM: Statistical quality control sampling intervals.</span> Ver. 1.0.0. Hellenic Complex Systems Laboratory; 2026.
+        </h3>
+		<p class="c1">
+			DOI: <a href="https://doi.org/10.5281/zenodo.25637846" target="_blank">10.5281/zenodo.25637846</a>
+		</p>
+        <h4>Software Synopsis</h4>
+        <p class="c1">
+            <span style="font-style: italic">QCRM</span> is a standalone Mathematica notebook for jointly optimizing the statistical <a href="../../Glossary/index.html#Quality_Control" title="glossary: quality control">quality control</a> sampling interval and decision limit. It seeks to minimize expected quality control cost per unit of operating time over the next interval, subject to specified limits on residual analytical loss. Interactive tables and plots illustrate how inspection history can affect these decisions.
+        </p>
+		<p class="c2">
+            Snapshot
+        </p>
+		<p>
+            <img src="../../Images/QCRM.svg" width="1000" height="1014" alt="Snapshot of the program">
+        </p>
+		<p class="c1">
+            <a href="QCRM.nb" target="_blank">Source Notebook</a>
+        </p>
+		 <p class="c1">
+            <a href="../../Documents/QCRMInterface.pdf"
+               target="_blank">Interface Documentation</a> (DOI: <a href="https://doi.org/10.5281/zenodo.25648971" target="_blank">10.5281/zenodo.25648971</a>)
+        </p>
+		<p class="c1">
+            <a href="../../TR/hcsltr33/index.html#TR33" target="_blank">Technical Report</a>
+        </p>
+        <h4>Software Requirements</h4>
+        <p><span class="c4">Tested environment: </span> <span class="c1">Mathematica 15.0.1 on 64-bit Microsoft Windows</span></p>
+        <p><span class="c4">Programming language: </span> <span class="c1">Wolfram Language</span></p>
+        <p><span class="c4">Source file format: </span> <span class="c1">Wolfram Notebook</span></p>
+        <p><span class="c4">Required to run calculations: </span> <span class="c1"><a href="https://www.wolfram.com/mathematica/" title="Wolfram Mathematica" target="_blank">Wolfram Mathematica</a> with a local kernel and notebook front end</span></p>
+        <p><span class="c4">Recommended system: </span> <span class="c1">Intel Core i9 or equivalent CPU and 32 GB+ of RAM</span></p>
+		<h4>Project Status</h4>
+		<p class="c1">
+            Active
+        </p>
+		<h4><a id="Terms_of_Use"></a>Terms of Use</h4>
+        <p class="c1">The material made freely available by Hellenic Complex Systems Laboratory is subject to its <a href="../../About/index.html#Terms_of_Use" target="_blank">Terms of Use</a>.</p>
+        <footer class="site-footer">
+            <p>Hellenic Complex Systems Laboratory. Drama, Greece. Established 1993.</p>
+            <p><a href="../../index.html">Home</a> | <a href="../../Notes/index.html">Research</a> | <a href="../../Publications/index.html">Publications</a> | <a href="../../Tools/index.html">Software</a> | <a href="../../About/index.html">About</a> | <a href="../../Contact/index.html">Contact</a></p>
+            <p><a href="../../About/index.html#Terms_of_Use">Terms</a> | <a href="../../About/index.html#Privacy_notice">Privacy</a> | <a href="../../Glossary/index.html">Glossary</a></p>
+        </footer>
+    </div>
+</body>
+</html>

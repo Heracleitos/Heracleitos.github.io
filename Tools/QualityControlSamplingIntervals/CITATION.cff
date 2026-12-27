@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+title: "QCRM: Statistical quality control sampling intervals"
+abstract: "QCRM is a standalone Mathematica notebook for jointly optimizing the statistical quality control sampling interval and decision limit. It seeks to minimize expected quality control cost per unit of operating time over the next interval, subject to specified limits on residual analytical loss. Interactive tables and plots illustrate how inspection history can affect these decisions."
+authors:
+  - family-names: "Chatzimichail"
+    given-names: "Rallou A."
+  - family-names: "Hatjimihail"
+    given-names: "Aristides T."
+    orcid: "https://orcid.org/0000-0002-0502-7996"
+version: 1.0.0
+identifiers:
+  - description: "This is the archived snapshot of version 1.0.0 of QCRM"
+    type: doi
+    value: "10.5281/zenodo.25637846"
+license: "CC-BY-NC-SA-4.0"
+repository-code: "https://github.com/Heracleitos/Heracleitos.github.io"
+url: "https://www.hcsl.com/Tools/QualityControlSamplingIntervals/index.html"
