@@ -2,7 +2,7 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 https://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.hcsl.com</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/About/index.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Glossary/index.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -42,12 +42,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/index.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/index.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -104,6 +104,10 @@
     <loc>https://www.hcsl.com/Publications/GAsQC.html</loc>
     <lastmod>2026-08-01</lastmod>
     <priority>0.80</priority>
+  </url><url>
+    <loc>https://www.hcsl.com/Publications/Networks.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/NNQC.html</loc>
@@ -117,7 +121,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Publications/Risk.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
@@ -160,12 +164,12 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/Cat.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/CatP.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -190,7 +194,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/Tools/MusicalNetworks/index.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -213,6 +217,11 @@
     <lastmod>2026-12-01</lastmod>
     <priority>0.64</priority>
   </url>
+   <url>
+    <loc>https://www.hcsl.com/Tools/QualityControlSamplingIntervals/index.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.64</priority>
+  </url>
   <url>
     <loc>https://www.hcsl.com/Tools/Relation/index.html</loc>
     <lastmod>2026-12-01</lastmod>
@@ -225,7 +234,7 @@
   </url>
   <url>
     <loc>https://www.hcsl.com/TR/Cat.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -389,6 +398,11 @@
     <priority>0.64</priority>
   </url>
   <url>
+    <loc>https://www.hcsl.com/TR/hcsltr33/index.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
     <loc>https://www.hcsl.com/Documents/BayesianDiagnosisInterface.pdf</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.64</priority>
@@ -396,6 +410,11 @@
   <url>
     <loc>https://www.hcsl.com/Documents/BayesianDiagnosticInsightsInterface.pdf</loc>
     <lastmod>2026-10-09</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.hcsl.com/Documents/BayesianDiagnosticMeasuresInterface.pdf</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -436,6 +455,11 @@
   <url>
     <loc>https://www.hcsl.com/Documents/Nutrition.pdf</loc>
     <lastmod>2026-12-02</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.hcsl.com/Documents/QCRMInterface.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -614,6 +638,11 @@
     <priority>0.64</priority>
   </url>
   <url>
+    <loc>https://www.hcsl.com/TR/hcsltr33/hcsltr33.pdf</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
     <loc>https://www.hcsl.com/Tools/BayesianDiagnosis/BayesianDiagnosis.nb</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.64</priority>
@@ -628,9 +657,19 @@
     <lastmod>2026-12-18</lastmod>
     <priority>0.64</priority>
   </url>
+   <url>
+    <loc>https://www.hcsl.com/Tools/BayesianDiagnosticUncertaintyLatentClass/BDPU-LatentClass.nb</loc>
+    <lastmod>2026-11-23</lastmod>
+    <priority>0.64</priority>
+  </url>
   <url>
     <loc>https://www.hcsl.com/Tools/Demonstrations/AnalysisOfDiagnosticAccuracyMeasures.nb</loc>
     <lastmod>2026-06-25</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
+    <loc>https://www.hcsl.com/Tools/BayesianDiagnosticUncertaintyThreshold/BDPU-Threshold.nb</loc>
+    <lastmod>2026-11-23</lastmod>
     <priority>0.64</priority>
   </url>
   <url>
@@ -759,6 +798,11 @@
     <priority>0.64</priority>
   </url>
   <url>
+    <loc>https://www.hcsl.com/Tools/QualityControlSamplingIntervals/QCRM.nb</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.64</priority>
+  </url>
+  <url>
     <loc>https://www.hcsl.com/Tools/Relation/Relation.nb</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.64</priority>
@@ -819,11 +863,6 @@
     <priority>0.64</priority>
   </url>
   <url>
-    <loc>https://www.hcsl.com/Tools/BayesianDiagnosticUncertaintyThreshold/BDPU-Threshold.nb</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
-  </url>
-  <url>
     <loc>https://www.hcsl.com/Supplements/SBDPU-T.zip</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.64</priority>
@@ -834,17 +873,7 @@
     <priority>0.64</priority>
   </url>
   <url>
-    <loc>https://www.hcsl.com/Tools/BayesianDiagnosticUncertaintyLatentClass/BDPU-LatentClass.nb</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
-  </url>
-  <url>
     <loc>https://www.hcsl.com/Supplements/SBDPU-LC.zip</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
-  </url>
-  <url>
-    <loc>https://www.hcsl.com/Documents/BayesianDiagnosticMeasuresInterface.pdf</loc>
     <lastmod>2026-11-23</lastmod>
     <priority>0.64</priority>
   </url>
@@ -852,11 +881,6 @@
     <loc>https://www.hcsl.com/llms.txt</loc>
     <lastmod>2026-06-25</lastmod>
     <priority>0.50</priority>
-  </url>
-  <url>
-    <loc>https://www.hcsl.com/Publications/Networks.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.64</priority>
   </url>
   <url>
     <loc>https://www.hcsl.com/Supplements/hcsltr21s1.zip</loc>
