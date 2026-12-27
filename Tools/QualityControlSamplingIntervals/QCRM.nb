@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[   1704011,      26604]
-NotebookOptionsPosition[    280241,       5726]
-NotebookOutlinePosition[   1703384,      26595]
-CellTagsIndexPosition[   1703276,      26589]
+NotebookDataLength[   1706263,      26621]
+NotebookOptionsPosition[    281333,       5742]
+NotebookOutlinePosition[   1705539,      26611]
+CellTagsIndexPosition[   1705431,      26605]
 WindowTitle->Joint search   |   QCRM 1.0.0   |   Statistical quality control
 WindowFrame->Normal*)
 
@@ -5722,7 +5722,23 @@ calculations provide no clinical operating limits.\
  FontSize->11,
  FontColor->RGBColor[
   0.27450980392156865`, 0.3607843137254902, 
-   0.4392156862745098],ExpressionUUID->"b704f011-b10d-7a44-9b92-894ad0508013"]
+   0.4392156862745098],ExpressionUUID->"b704f011-b10d-7a44-9b92-894ad0508013"],
+
+Cell[TextData[{
+ StyleBox["Disclaimer of Warranties", FontSize->13, FontWeight->Bold,
+  FontColor->RGBColor[0.09411764705882353, 0.2235294117647059, 0.3333333333333333]],
+ "\n",
+ "The notebook is provided \"as is\", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or Hellenic Complex Systems Laboratory or any of its members be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the notebook or the use or other dealings in the notebook."
+}], "Text",
+ ShowCellBracket->False,
+ CellMargins->{{32, 28}, {18, 6}},
+ CellFrame->{{0, 0}, {0, 1}},
+ CellFrameColor->RGBColor[0.8156862745098039, 0.8705882352941177, 0.8980392156862745],
+ CellFrameMargins->{{0, 0}, {0, 8}},
+ FontFamily->"Segoe UI",
+ FontSize->11,
+ FontColor->RGBColor[0.27450980392156865, 0.3607843137254902, 0.4392156862745098],
+ ExpressionUUID->"66f7cb30-7cb0-48d3-9147-cd6842d279dc"]
 },
 WindowSize->{1920, 1010.5},
 WindowMargins->{{-5.5, Automatic}, {Automatic, -5.5}},
@@ -8792,7 +8808,7 @@ Interpretation for references.     Illustrative calculations provide no \
 clinical operating limits.\",\"Text\",\n FontFamily->\"Segoe \
 UI\",FontSize->11,FontColor->gray,CellMargins->{{32,28},{14,8}},\
 ShowCellBracket->False];\n\
-book=Notebook[{top,by,intro,btn,launch,placeholder,foot},WindowTitle->\"Joint \
+book=Notebook[{top,by,intro,btn,launch,placeholder,foot,\nCell[TextData[{\n StyleBox[\"Disclaimer of Warranties\", FontSize->13, FontWeight->Bold,\n  FontColor->RGBColor[0.09411764705882353, 0.2235294117647059, 0.3333333333333333]],\n \"\\n\",\n \"The notebook is provided \\\"as is\\\", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or Hellenic Complex Systems Laboratory or any of its members be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the notebook or the use or other dealings in the notebook.\"\n}], \"Text\",\n ShowCellBracket->False,\n CellMargins->{{32, 28}, {18, 6}},\n CellFrame->{{0, 0}, {0, 1}},\n CellFrameColor->RGBColor[0.8156862745098039, 0.8705882352941177, 0.8980392156862745],\n CellFrameMargins->{{0, 0}, {0, 8}},\n FontFamily->\"Segoe UI\",\n FontSize->11,\n FontColor->RGBColor[0.27450980392156865, 0.3607843137254902, 0.4392156862745098]]},WindowTitle->\"Joint \
 search   |   QCRM 1.0.0   |   Statistical quality \
 control\",WindowSize->{900,890},\n \
 WindowMargins->{{Automatic,Automatic},{Automatic,Automatic}},DynamicUpdating->\
@@ -26588,8 +26604,8 @@ CellTagsIndex->{
 *)
 (*CellTagsIndex
 CellTagsIndex->{
- {"QCRMStart", 1702961, 26579},
- {"QCRMPanel", 1703122, 26583}
+ {"QCRMStart", 1705116, 26595},
+ {"QCRMPanel", 1705277, 26599}
  }
 *)
 (*NotebookFileOutline
@@ -26605,7 +26621,8 @@ Cell[11347, 267, 3866, 96, 19, "Input",ExpressionUUID->"7dd8cf54-c7c5-e04e-b218-
 Cell[15216, 365, 264606, 5346, 771, "Output",ExpressionUUID->"5f2f78b9-73c5-434f-961e-1fb6919370b7",
  CellTags->"QCRMPanel"]
 }, Open  ]],
-Cell[279837, 5714, 400, 10, 36, "Text",ExpressionUUID->"b704f011-b10d-7a44-9b92-894ad0508013"]
+Cell[279837, 5714, 400, 10, 36, "Text",ExpressionUUID->"b704f011-b10d-7a44-9b92-894ad0508013"],
+Cell[280240, 5726, 1089, 14, 98, "Text",ExpressionUUID->"66f7cb30-7cb0-48d3-9147-cd6842d279dc"]
 }
 ]
 *)
